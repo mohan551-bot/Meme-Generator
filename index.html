@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Meme Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Meme Generator</h1>
+            <p class="subtitle">Create hilarious memes with text styling and image editing!</p>
+        </header>
+
+        <div class="app-container">
+            <div class="meme-editor">
+                <div class="tab-buttons">
+                    <button class="tab-button active" data-tab="image-tab">Image</button>
+                    <button class="tab-button" data-tab="text-tab">Text</button>
+                    <button class="tab-button" data-tab="style-tab">Text Style</button>
+                    <button class="tab-button" data-tab="edit-tab">Image Edit</button>
+                </div>
+
+                <div id="image-tab" class="tab-content active">
+                    <h2>Image Settings</h2>
+
+                    <div class="form-group">
+                        <label for="imageUpload">Upload Your Image</label>
+                        <input type="file" id="imageUpload" accept="image/*">
+                        <button class="upload-btn" id="uploadBtn">Upload Image</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="memeTemplate">Or Choose a Template</label>
+                        <select id="memeTemplate">
+                            <!-- Options populate dynamically -->
+                        </select>
+                    </div>
+
+                    <h3 class="section-title">Quick Templates</h3>
+                    <div class="meme-templates">
+                        <!-- Templates will be rendered here by JavaScript -->
+                    </div>
+                </div>
+
+                <div id="text-tab" class="tab-content">
+                    <h2>Text Content</h2>
+
+                    <div class="form-group">
+                        <label for="topText">Top Text</label>
+                        <textarea id="topText" placeholder="Enter top text..." rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bottomText">Bottom Text</label>
+                        <textarea id="bottomText" placeholder="Enter bottom text..." rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleText">Middle Text (Optional)</label>
+                        <textarea id="middleText" placeholder="Enter middle text..." rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div id="style-tab" class="tab-content">
+                    <h2>Text Styling</h2>
+
+                    <div class="text-controls-grid">
+                        <div class="form-group">
+                            <label for="textColor">Text Color</label>
+                            <input type="color" id="textColor" value="#ffffff">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="textSize">Text Size</label>
+                            <div class="slider-container">
+                                <input type="range" id="textSize" min="20" max="80" value="40">
+                                <span class="slider-value" id="textSizeValue">40px</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fontFamily">Font Family</label>
+                        <select id="fontFamily">
+                            <option value="Impact">Impact (Classic Meme Font)</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Comic Sans MS">Comic Sans MS</option>
+                            <option value="Verdana">Verdana</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Courier New">Courier New</option>
+                            <option value="Trebuchet MS">Trebuchet MS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textStroke">Stroke Color</label>
+                        <input type="color" id="textStroke" value="#000000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="strokeWidth">Stroke Width</label>
+                        <div class="slider-container">
+                            <input type="range" id="strokeWidth" min="0" max="10" value="3">
+                            <span class="slider-value" id="strokeWidthValue">3px</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Text Style</label>
+                        <div class="text-style-options">
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="textBold">
+                                <label for="textBold">Bold</label>
+                            </div>
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="textItalic">
+                                <label for="textItalic">Italic</label>
+                            </div>
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="textUppercase">
+                                <label for="textUppercase">Uppercase</label>
+                            </div>
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="textShadow">
+                                <label for="textShadow">Shadow</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="textAlign">Text Alignment</label>
+                        <select id="textAlign">
+                            <option value="center">Center</option>
+                            <option value="left">Left</option>
+                            <option value="right">Right</option>
+                        </select>
+                    </div>
+
+                    <h3 class="section-title">Text Position</h3>
+                    <div class="text-position-controls">
+                        <div class="form-group">
+                            <label for="topTextY">Top Text Position</label>
+                            <div class="slider-container">
+                                <input type="range" id="topTextY" min="0" max="100" value="10">
+                                <span class="slider-value" id="topTextYValue">10%</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bottomTextY">Bottom Text Position</label>
+                            <div class="slider-container">
+                                <input type="range" id="bottomTextY" min="0" max="100" value="85">
+                                <span class="slider-value" id="bottomTextYValue">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleTextY">Middle Text Position</label>
+                        <div class="slider-container">
+                            <input type="range" id="middleTextY" min="0" max="100" value="50">
+                            <span class="slider-value" id="middleTextYValue">50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="edit-tab" class="tab-content">
+                    <h2>Image Editing</h2>
+
+                    <div class="form-group">
+                        <label for="brightness">Brightness</label>
+                        <div class="slider-container">
+                            <input type="range" id="brightness" min="0" max="200" value="100">
+                            <span class="slider-value" id="brightnessValue">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contrast">Contrast</label>
+                        <div class="slider-container">
+                            <input type="range" id="contrast" min="0" max="200" value="100">
+                            <span class="slider-value" id="contrastValue">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="saturation">Saturation</label>
+                        <div class="slider-container">
+                            <input type="range" id="saturation" min="0" max="200" value="100">
+                            <span class="slider-value" id="saturationValue">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blur">Blur</label>
+                        <div class="slider-container">
+                            <input type="range" id="blur" min="0" max="10" value="0" step="0.1">
+                            <span class="slider-value" id="blurValue">0px</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rotation">Rotation</label>
+                        <div class="slider-container">
+                            <input type="range" id="rotation" min="0" max="360" value="0">
+                            <span class="slider-value" id="rotationValue">0°</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="flip">Flip Image</label>
+                        <div class="image-edit-options">
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="flipHorizontal">
+                                <label for="flipHorizontal">Horizontal</label>
+                            </div>
+                            <div class="style-checkbox">
+                                <input type="checkbox" id="flipVertical">
+                                <label for="flipVertical">Vertical</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="section-title">Filter Presets</h3>
+                    <div class="filter-presets">
+                        <div class="filter-preset active" data-filter="normal">Normal</div>
+                        <div class="filter-preset" data-filter="grayscale">Grayscale</div>
+                        <div class="filter-preset" data-filter="sepia">Sepia</div>
+                        <div class="filter-preset" data-filter="invert">Invert</div>
+                        <div class="filter-preset" data-filter="vintage">Vintage</div>
+                        <div class="filter-preset" data-filter="cool">Cool</div>
+                    </div>
+
+                    <button id="resetImageBtn" class="reset-btn" style="margin-top: 15px;">Reset Image Edits</button>
+                </div>
+
+                <div class="auto-update-container">
+                    <input type="checkbox" id="autoUpdate" checked>
+                    <label for="autoUpdate">Auto-update meme as I make changes</label>
+                </div>
+
+                <button id="generateBtn">Update Meme</button>
+            </div>
+
+            <div class="meme-display">
+                <h2>Your Meme</h2>
+                <div class="meme-canvas-container" id="canvasContainer">
+                    <div class="upload-placeholder" id="uploadPlaceholder">
+                        <i>📷</i>
+                        <p>Upload an image or select a template to get started</p>
+                        <p><small>Drag & drop supported</small></p>
+                    </div>
+                    <canvas id="memeCanvas"></canvas>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="downloadBtn" class="download-btn">Download Meme</button>
+                    <button id="shareBtn" class="share-btn">Share Meme</button>
+                    <button id="resetBtn" class="reset-btn">Reset All</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Created with ❤️ | Advanced Meme Generator 2025 | Drag & drop your images!</p>
+        </footer>
+    </div>
+
+    <script src="./index.js"></script>
+</body>
+
+</html>
